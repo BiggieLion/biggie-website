@@ -12,10 +12,13 @@ export function AboutCard() {
       <p className="text-muted text-sm leading-relaxed max-w-md">
         Based in Mexico City. At{" "}
         <span className="text-foreground font-medium">Grupo Rotoplas</span> I
-        lead the integration platform syncing HubSpot with Bringoz,
-        Commercetools and Fluent OMS (97–100% test coverage, OpenTelemetry and
-        Terraform as code) and co-lead a greenfield B2B operational CRM on
-        NestJS and PostgreSQL. Previously GPT-powered document extraction at{" "}
+        am a founding engineer and co-lead of{" "}
+        <span className="text-foreground font-medium">Orbita</span>, our B2B
+        operational CRM (NestJS, PostgreSQL row-level security, an OAuth-secured
+        MCP server and an assistant on Claude via Vertex AI), and lead the
+        integration platform syncing HubSpot with Bringoz, Commercetools and
+        Fluent OMS (97–99% line coverage, OpenTelemetry and Terraform as code).
+        Previously GPT-powered document extraction at{" "}
         <span className="text-foreground font-medium">FP Alpha</span>.
       </p>
     </div>
