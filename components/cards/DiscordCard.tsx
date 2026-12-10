@@ -37,7 +37,8 @@ export function DiscordCard() {
   const { data, isLoading } = useSWR("/api/discord", fetcher, { refreshInterval: 10000 });
   const presence = data?.data;
   const hasError = data?.error || (!isLoading && !presence);
-  const activity = presence?.activities?.[0];
+  // Type 4 is the custom status, which carries no game or media to show
+  const activity = presence?.activities?.find((a: { type: number }) => a.type !== 4);
 
   return (
     <div className="bento-card bento-card-quiet p-5 flex flex-col">

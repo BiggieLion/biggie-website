@@ -23,7 +23,7 @@ export async function GET() {
         name: track.name,
         artist: track.artist["#text"],
         album: track.album["#text"],
-        image: track.image?.find((i: { size: string }) => i.size === "large")?.["#text"] ?? null,
+        image: track.image?.find((i: { size: string }) => i.size === "large")?.["#text"] || null,
         url: track.url,
         nowPlaying: track["@attr"]?.nowplaying === "true",
       },
