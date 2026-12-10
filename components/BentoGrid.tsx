@@ -59,21 +59,18 @@ export function BentoGrid() {
         </motion.div>
 
         <div id="projects" className="contents">
-          {projects.slice(0, 4).map((project) => (
+          {projects.map((project) => (
             <motion.div key={project.name} variants={item} className="lg:col-span-1">
               <ProjectCard project={project} />
             </motion.div>
           ))}
         </div>
 
-        <motion.div variants={item} className="lg:col-span-1">
-          <ProjectCard project={projects[4]} />
-        </motion.div>
-        <motion.div variants={item} className="lg:col-span-1">
-          <SocialCard />
-        </motion.div>
         <motion.div variants={item} className="sm:col-span-2 lg:col-span-2">
           <SkillsCard />
+        </motion.div>
+        <motion.div variants={quietItem} className="lg:col-span-1">
+          <SocialCard />
         </motion.div>
 
         <motion.div variants={quietItem} className="lg:col-span-1">
@@ -82,7 +79,7 @@ export function BentoGrid() {
         <motion.div variants={quietItem} className="lg:col-span-1">
           <MusicCard />
         </motion.div>
-        <motion.div variants={quietItem} className="sm:col-span-2 lg:col-span-2">
+        <motion.div variants={quietItem} className="lg:col-span-1">
           <DiscordCard />
         </motion.div>
       </motion.div>

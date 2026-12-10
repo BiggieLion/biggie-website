@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { techIcons } from "@/lib/tech-icons";
+import { techIconDarkClass, techIcons } from "@/lib/tech-icons";
 import { StarIcon } from "@/components/icons";
 
 interface Project {
@@ -92,7 +92,7 @@ export function ProjectCard({ project }: { project: Project }) {
                   alt=""
                   width={12}
                   height={12}
-                  className={`w-3 h-3 shrink-0${tech.invert ? " dark:invert" : ""}`}
+                  className={`w-3 h-3 shrink-0${techIconDarkClass(tech)}`}
                 />
               )}
               {s}

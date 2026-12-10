@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 // Client-only to avoid next-themes hydration mismatch on the toggle control
 const ThemeToggle = dynamic(
@@ -107,7 +108,9 @@ export function HeroCard() {
         </div>
       </div>
 
-      {showResume && (
+      {/* Portal to <body>: the card's backdrop-filter and the grid's motion transform
+          would otherwise become the containing block of this fixed overlay. */}
+      {showResume && createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
           onClick={() => setShowResume(false)}
@@ -125,6 +128,14 @@ export function HeroCard() {
                 Résumé
               </span>
               <div className="flex items-center gap-3">
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-accent hover:underline"
+                >
+                  Open
+                </a>
                 <a
                   href="/resume.pdf"
                   download
@@ -160,7 +171,8 @@ export function HeroCard() {
               title="Résumé"
             />
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
 
       <div className="relative h-56 sm:h-auto sm:w-52 md:w-64 shrink-0 self-stretch overflow-hidden border-t sm:border-t-0 sm:border-l border-card-border/70">
