@@ -22,6 +22,7 @@ const skills = [
   "Kubernetes",
   "OpenTelemetry",
   "Vitest",
+  "React",
   "Angular",
   "REST APIs",
   "AI/ML",
