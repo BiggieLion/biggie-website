@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { techIcons } from "@/lib/tech-icons";
+import { techIconDarkClass, techIcons } from "@/lib/tech-icons";
 import { RestIcon, AiIcon } from "@/components/icons";
 
 const skills = [
@@ -48,7 +48,7 @@ export function SkillsCard() {
                   alt=""
                   width={16}
                   height={16}
-                  className={`w-4 h-4 shrink-0${tech.invert ? " dark:invert" : ""}`}
+                  className={`w-4 h-4 shrink-0${techIconDarkClass(tech)}`}
                 />
               ) : name === "REST APIs" ? (
                 <RestIcon />
